@@ -52,7 +52,8 @@ def classify(dev: dict) -> str:
         return "phone"
     if ports & {445, 139, 135, 3389, 5900, 22} or has(COMPUTER_MAKERS):
         return "computer"
-    if dev.get("random_mac") and not ports:
+    # Private (random) MAC with nothing open, or only UPnP / Apple sync: a phone or tablet.
+    if dev.get("random_mac") and ports <= {49152, 62078, 7000, 5353}:
         return "phone"
     if has(ROUTER_MAKERS + ("skyworth",)) and ports & {53, 80, 443}:
         return "router"

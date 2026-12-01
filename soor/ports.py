@@ -60,7 +60,7 @@ def http_info(ip: str, port: int, tls: bool) -> dict:
     except (OSError, ssl.SSLError):
         return info
     head, _, body = data.partition("\r\n\r\n")
-    m = re.search(r"^server:\s*(.+)$", head, re.I | re.M)
+    m = re.search(r"^server:[ \t]*(\S.*?)[ \t]*\r?$", head, re.I | re.M)   # never run into the next header
     if m:
         info["server"] = m.group(1).strip()[:60]
     m = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)

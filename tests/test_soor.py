@@ -81,6 +81,17 @@ class TestParsing(unittest.TestCase):
                          "http://192.168.1.1:1900/igd.xml")
 
 
+class TestHttpParsing(unittest.TestCase):
+    def test_empty_server_header_does_not_swallow_next_line(self):
+        import re
+        from soor import ports
+        head = "HTTP/1.1 200 OK\r\nServer: \r\nConnection: close\r\n"
+        m = re.search(r"^server:[ \t]*(\S.*?)[ \t]*\r?$", head, re.I | re.M)
+        self.assertIsNone(m)
+        m = re.search(r"^server:[ \t]*(\S.*?)[ \t]*\r?$", "HTTP/1.1 200 OK\r\nServer: Microsoft-IIS/10.0\r\n", re.I | re.M)
+        self.assertEqual(m.group(1), "Microsoft-IIS/10.0")
+
+
 class TestSafety(unittest.TestCase):
     def test_only_private_networks(self):
         self.assertTrue(is_safe_target(ipaddress.ip_network("192.168.1.0/24")))
@@ -103,6 +114,7 @@ class TestClassify(unittest.TestCase):
         self.assertEqual(classify.classify(dev(ports={8008: {}, 8009: {}})), "tv")
         self.assertEqual(classify.classify(dev(ports={62078: {}})), "phone")
         self.assertEqual(classify.classify(dev(random_mac=True)), "phone")
+        self.assertEqual(classify.classify(dev(random_mac=True, ports={49152: {}})), "phone")
         self.assertEqual(classify.classify(dev(ports={445: {}, 3389: {}})), "computer")
         self.assertEqual(classify.classify(dev(vendor="Espressif Inc.")), "iot")
         self.assertEqual(classify.classify(dev(vendor="Intel Corporate", ports={80: {}})), "computer")
