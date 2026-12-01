@@ -1,10 +1,12 @@
 name: Build Windows app
 
-# Push a tag like v0.2.0 (or press "Run workflow") to build Soor.exe
-# on a Windows machine and attach it to a GitHub Release.
+# Builds Soor.exe on a Windows machine and attaches it to the GitHub Release
+# named after soor.__version__. Runs when the version (or this file) changes on
+# main, or from the "Run workflow" button.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: ["soor/__init__.py", ".github/workflows/release.yml"]
   workflow_dispatch:
 
 permissions:
@@ -18,6 +20,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Read the version
+        id: ver
+        run: python -c "import soor; print('tag=v' + soor.__version__)" >> $env:GITHUB_OUTPUT
       - name: Run the tests
         run: python -m unittest -v
       - name: Build Soor.exe
@@ -30,8 +35,10 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('build-{0}', github.run_number) }}
-          name: Soor ${{ github.ref_type == 'tag' && github.ref_name || format('build {0}', github.run_number) }}
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Soor ${{ steps.ver.outputs.tag }}
+          make_latest: true
           files: dist/Soor.exe
           body: |
             **Windows:** download `Soor.exe` and double-click it. No Python needed.
