@@ -11,16 +11,14 @@ import sys
 from soor import __version__
 from soor.cli import main
 
+# English only: the Windows console cannot show Arabic right-to-left, so the
+# Arabic text lives in the HTML report, where the browser renders it properly.
 INTRO = f"""
   Soor {__version__} - home network security check
-  سور - فحص أمان شبكة البيت
 
   This will check the devices on your Wi-Fi / home network and open a report
-  in your browser. It only looks at what is open; it never tries passwords.
-  Only scan a network you own or are allowed to test.
-
-  راح يفحص الأجهزة المتصلة بشبكة بيتك ويفتح لك تقرير في المتصفح.
-  ما يجرب كلمات مرور ولا يدخل أي جهاز. افحص بس شبكتك.
+  in your browser (Arabic and English). It only looks at what is open;
+  it never tries passwords. Only scan a network you own or are allowed to test.
 """
 
 
