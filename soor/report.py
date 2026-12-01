@@ -236,8 +236,10 @@ function drawMap(L) {
       const lbl = SHORT[lang][d.type] + " · " + d.ip.split(".").pop();
       if (narrow) out += label(lbl, x, y + 4, y >= cy - 10);
       else {
-        const left = x < cx - 6, right = x > cx + 6;
-        out += `<text x="${x + (left ? -24 : right ? 24 : 0)}" y="${y + (left || right ? 5 : y > cy ? 34 : -24)}" text-anchor="${left ? "end" : right ? "start" : "middle"}">${esc(lbl)}</text>`;
+        const left = x < cx - 6, right = x > cx + 6, w = [...lbl].length * 7.6;
+        const fits = left ? x - 24 - w > 8 : right ? x + 24 + w < W - 8 : true;
+        if (fits) out += `<text x="${x + (left ? -24 : right ? 24 : 0)}" y="${y + (left || right ? 5 : y > cy ? 34 : -24)}" text-anchor="${left ? "end" : right ? "start" : "middle"}">${esc(lbl)}</text>`;
+        else out += label(lbl, x, y + 8, true);     // too long for the side: put it under the device, inside the box
       }
     }
   });
