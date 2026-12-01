@@ -39,7 +39,16 @@ Every finding comes with *why it matters* and *how to fix it*, in both languages
 
 Only scan networks you own or have permission to test.
 
-## Run it
+## Download (Windows, no Python needed)
+
+**[⬇ Download Soor.exe](https://github.com/Ebra-133/soor/releases/latest/download/Soor.exe)**, double-click it and press Enter.
+The report opens in your browser and is saved as `soor-report.html` in your Documents folder.
+
+Windows may show *"Windows protected your PC"* because the app is new and not code-signed:
+click **More info → Run anyway**. The `.exe` is built from this code by GitHub Actions
+(`.github/workflows/release.yml`) on every release, so you can check exactly what is inside.
+
+## Run it from source
 
 ```bash
 python -m soor                  # full scan, opens the report in your browser
@@ -76,6 +85,7 @@ soor/
 ├── inventory.py   # remembers devices to spot new ones
 ├── report.py      # the HTML report
 └── cli.py
+soor_app.py        # double-click entry point for Soor.exe
 ```
 
 ## Limits
