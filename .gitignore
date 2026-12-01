@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 soor-report.html
 scan.json
+build/
+dist/
+*.spec

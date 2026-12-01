@@ -1,0 +1,41 @@
+name: Build Windows app
+
+# Push a tag like v0.2.0 (or press "Run workflow") to build Soor.exe
+# on a Windows machine and attach it to a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the tests
+        run: python -m unittest -v
+      - name: Build Soor.exe
+        run: |
+          python -m pip install pyinstaller
+          pyinstaller --onefile --console --name Soor --icon assets/soor.ico soor_app.py
+      - name: Smoke test
+        run: dist\Soor.exe --version
+        shell: cmd
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('build-{0}', github.run_number) }}
+          name: Soor ${{ github.ref_type == 'tag' && github.ref_name || format('build {0}', github.run_number) }}
+          files: dist/Soor.exe
+          body: |
+            **Windows:** download `Soor.exe` and double-click it. No Python needed.
+            Windows may show "Windows protected your PC" because the app is new and unsigned: click **More info → Run anyway**.
+
+            **ويندوز:** حمّل `Soor.exe` وافتحه بدبل كليك، وما تحتاج Python.
+            إذا طلع تنبيه "Windows protected your PC" لأن البرنامج جديد وغير موقّع: اضغط **More info** وبعدها **Run anyway**.

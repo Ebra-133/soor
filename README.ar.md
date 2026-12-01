@@ -40,7 +40,16 @@
 
 افحص بس الشبكات اللي تملكها أو عندك إذن تفحصها.
 
-## التشغيل
+## التحميل (ويندوز، بدون Python)
+
+**[⬇ حمّل Soor.exe](https://github.com/Ebra-133/soor/releases/latest/download/Soor.exe)**، وافتحه بدبل كليك، واضغط Enter.
+التقرير يفتح في المتصفح، وينحفظ باسم `soor-report.html` في مجلد Documents.
+
+ممكن يطلع تنبيه *"Windows protected your PC"* لأن البرنامج جديد وغير موقّع رقمياً:
+اضغط **More info** وبعدها **Run anyway**. وملف الـ `.exe` ينبني من هذا الكود نفسه تلقائياً على GitHub
+(`.github/workflows/release.yml`) مع كل إصدار، فتقدر تتأكد وش داخله.
+
+## التشغيل من الكود
 
 ```bash
 python -m soor                  # فحص كامل ويفتح التقرير
